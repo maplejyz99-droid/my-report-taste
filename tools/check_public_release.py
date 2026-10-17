@@ -19,6 +19,7 @@ TOP_DIRS = {'skills', 'tools', 'tests', 'docs', 'examples', '.github'}
 EXCLUDED = {'.git', '__pycache__', '.venv', 'node_modules', '.report-taste',
             'local', 'private', 'diagnostics', 'dist', '.DS_Store'}
 TEXT_SUFFIXES = {'.md', '.py', '.json', '.yaml', '.yml', '.txt', '.mjs', '.html', '.css', '.svg'}
+NJU_SOURCE_ROOT = 'skills/my-report-taste/assets/GRD-011/nju-sme-beamer/'
 REQUIRED = {
     'README.md', 'README.en.md', 'LICENSE', 'VERSION', 'THIRD_PARTY_NOTICES.md',
     'tools/install.py', 'tools/check_public_release.py', 'tools/package_release.py',
@@ -81,7 +82,9 @@ def check(root: Path) -> tuple[list[str], int]:
     errors.extend(f'Missing required file: {name}' for name in sorted(REQUIRED - selected))
     for file in files:
         relative = file.relative_to(root).as_posix()
-        if file.suffix in TEXT_SUFFIXES or file.name in TOP_FILES:
+        template_source = relative.startswith(NJU_SOURCE_ROOT) and (
+            file.suffix in {'.tex', '.sty'} or file.name == 'Makefile')
+        if file.suffix in TEXT_SUFFIXES or file.name in TOP_FILES or template_source:
             try:
                 text = file.read_text(encoding='utf-8')
             except UnicodeError:

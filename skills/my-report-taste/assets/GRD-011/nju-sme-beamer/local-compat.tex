@@ -1,0 +1,14 @@
+% 旧版 PGF 的 dvipdfmx 阴影蒙版注册会把对象编号当作正文字符展开。
+% 将 expandafter 移到正确位置，采用 PGF 上游的修正；不关闭阴影或吞掉缺字警告。
+% 参考：https://github.com/pgf-tikz/pgf/issues/1167
+% 上游实现：tex/generic/pgf/systemlayer/pgfsys-dvipdfmx.def
+% 只在精确匹配旧实现时替换；新版本和其他驱动保持不变。
+\makeatletter
+\@ifundefined{pgf@sys@pdf@install@mask}{}{%
+  \patchcmd{\pgf@sys@pdf@install@mask}
+    {\endcsname\expandafter\csname}
+    {\expandafter\endcsname\csname}
+    {\PackageInfo{nju-local}{Applied upstream PGF dvipdfmx mask expansion fix}}
+    {\PackageInfo{nju-local}{PGF mask compatibility patch not required}}%
+}
+\makeatother

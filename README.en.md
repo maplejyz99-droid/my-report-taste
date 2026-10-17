@@ -157,6 +157,20 @@ Choose another color card or retain the user's/official template colors as neede
 
 > Use $my-report-taste and borrow only the `dense-reading-report` presentation rules. Follow the current content task and preserve the established argument and evidence.
 
+## NJU Beamer research template
+
+[GRD-011](skills/my-report-taste/references/GRD-011.md) supplies editable LaTeX sources that preserve the NJU School of Management and Engineering template's purple theme, 16:9 layout, navigation and watermark. The upstream starter has two slides; Codex authored an eight-slide research extension with a cover, figure, method comparison, results table, pseudocode, derivation, research plan and references. All demonstration data is synthetic.
+
+From the repository root, prepare a new project (the destination must not exist):
+
+```bash
+python3 skills/my-report-taste/assets/GRD-011/prepare.py --dest ../my-nju-talk
+cd ../my-nju-talk
+python3 build.py
+```
+
+Preparation retrieves four institutional images from a pinned upstream commit and verifies SHA-256 digests. Installing the skill does not download assets. Use an existing Tectonic or XeLaTeX installation; offline builds require cached dependencies. [Preparation and offline usage](skills/my-report-taste/assets/GRD-011/README.md) · [Research slide sources](skills/my-report-taste/assets/GRD-011/nju-sme-beamer/slides) · [Attribution](THIRD_PARTY_NOTICES.md)
+
 ## Reading the palette IDs
 
 `CLR` identifies color, `GRD` layout/density, and `NAR` narrative. Select them separately. Six palettes do not imply six content routes or prove layout independence.

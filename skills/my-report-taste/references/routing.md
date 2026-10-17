@@ -39,3 +39,9 @@ python3 scripts/library.py route --preset academic-oral-wine --template-state ab
 既有九个预设 ID 保留。旧内容 ID `academic-paper-oral` 兼容映射到 explain，`research-content` 映射到 progress；它们不是新增的第四、第五类任务。论文专业工作流按源材料另行加载。
 
 早期的 `route "研究进展"` 会直接返回蓝色配置，现在只返回候选；已确定任务的调用应使用显式参数。`NAR-001` 是叙事卡而非整套酒红的别名；完整复用用 --preset，只改外观用 --visual。候选排序与参数声明不是授权记录，仍须核对用户原话。
+
+## 可编辑南大 Beamer 模板
+
+明确指定“南大模板”“NJU Beamer”或 `GRD-011` 时读取 [GRD-011](GRD-011.md)，按 [准备说明](../assets/GRD-011/README.md) 在 Skill 外生成新工程。准备后使用 `--content progress --card GRD-011 --template`，内容任务也可为 explain 或 compare。只提“组会／科研汇报”时，它是可选模板，不替使用者选择。
+
+源码含原版两页起点和 Codex 编写的八页科研扩展。准备命令按固定上游版本及 SHA-256 获取校院图像；安装 Skill 不自动下载，也不更改个人偏好。

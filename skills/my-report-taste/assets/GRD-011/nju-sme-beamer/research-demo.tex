@@ -1,0 +1,35 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\input{research-preamble.tex}
+
+\title[科研页型示例]{科研汇报页面示例}
+\author[姓名]{\texorpdfstring{%
+  汇报人：姓名
+  \vspace{0.2cm}\\
+  指导老师：姓名}{姓名}}
+\date[2026/10/14]{2026年10月14日}
+\hypersetup{
+  pdfsubject={南京大学工程管理学院 Beamer 科研页型示例},
+  pdfkeywords={NJU, SME, Beamer, research, template}
+}
+
+\begin{document}
+
+% S01：保留原版封面结构。
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\section{图表}
+\input{slides/01-figure.tex}
+\input{slides/02-comparison.tex}
+\input{slides/03-results-table.tex}
+\section{方法}
+\input{slides/04-algorithm.tex}
+\input{slides/05-derivation.tex}
+\section{计划}
+\input{slides/06-research-plan.tex}
+\section{备查}
+\input{slides/07-references.tex}
+
+\end{document}

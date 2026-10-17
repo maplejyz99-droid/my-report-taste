@@ -164,6 +164,22 @@ python3 tools/install.py
 
 > 使用 $my-report-taste，只借用 `dense-reading-report` 的呈现规则；内容按当前任务组织，保留已确认主线与证据。
 
+## 南大 Beamer 科研模板
+
+[GRD-011](skills/my-report-taste/references/GRD-011.md) 提供可编辑 LaTeX 源码，沿用南大工程管理学院模板的紫色主题、16:9、页眉页脚与水印。原作者提供两页起点；Codex 在其上新增八页科研示例：封面，以及大图、方法对比、结果表、算法、推导、研究计划和参考资料。示例数据为合成数据。
+
+> 使用 $my-report-taste，用南大 Beamer 模板做这次组会汇报，保留原风格。
+
+从仓库根目录准备新工程，目标目录必须不存在：
+
+```bash
+python3 skills/my-report-taste/assets/GRD-011/prepare.py --dest ../my-nju-talk
+cd ../my-nju-talk
+python3 build.py
+```
+
+准备命令按固定上游版本与 SHA-256 获取四个校院图像，再生成完整工程；安装 Skill 不自动联网。需要已有 Tectonic 或 XeLaTeX，依赖缓存完整后可离线编译。[准备与离线使用说明](skills/my-report-taste/assets/GRD-011/README.md) · [七种科研页型源码](skills/my-report-taste/assets/GRD-011/nju-sme-beamer/slides) · [来源与许可](THIRD_PARTY_NOTICES.md)
+
 ## 配色编号怎么看
 
 `CLR` 是配色卡，`GRD` 是版式／密度卡，`NAR` 是叙事卡。它们可以分别选取。六套配色不等于六条内容路线，也不能单凭颜色证明版式独立。

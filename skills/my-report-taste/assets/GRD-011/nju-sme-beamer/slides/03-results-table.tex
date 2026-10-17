@@ -1,0 +1,25 @@
+% S04：只加粗关键单元格；不引入新的配色或表格卡片。
+\begin{frame}{结果表：同时报告指标与成本}
+  \textbf{演示设置：}同一数据划分、相同模型与训练轮数；3 个随机种子。
+  \vspace{0.35cm}
+
+  \centering
+  {\renewcommand{\arraystretch}{1.5}
+  \begin{tabular}{lccc}
+    \toprule
+    方法 & 准确率（\%）\(\uparrow\) & 时间（min）\(\downarrow\) & 显存（GB）\(\downarrow\) \\
+    \midrule
+    基线 A & \(81.2\pm0.4\) & \(24.5\pm0.3\) & 4.8 \\
+    候选 B & \(\mathbf{83.1}\pm0.3\) & \(25.8\pm0.4\) & 5.0 \\
+    消融 C & \(82.0\pm0.5\) & \(24.9\pm0.2\) & 4.9 \\
+    \bottomrule
+  \end{tabular}}
+
+  \vspace{0.25cm}
+  \begin{block}{如何读这张表}
+    演示数据中的 B 准确率较高，同时耗时和显存也较高；需一起评估收益与成本。
+  \end{block}
+  \raggedright
+  \researchnote{准确率与时间：均值 \(\pm\) 标准差；显存：3 次运行中的最大峰值。未作显著性检验。}
+  \demodata
+\end{frame}

@@ -1,0 +1,33 @@
+% S02：替换 tikzpicture 为 \includegraphics[width=...]{...} 即可插入真实图。
+\begin{frame}{大图与结论：验证损失曲线}
+  \centering
+  \begin{tikzpicture}[x=0.093\textwidth,y=0.82cm,font=\small]
+    % 图表白底使坐标和曲线不被原版水印干扰；页面背景仍为原样。
+    \fill[white] (-0.9,-0.7) rectangle (9.5,4.3);
+    \foreach \y/\label in {0/0.2,1/0.4,2/0.6,3/0.8,4/1.0}{
+      \draw[gray!20] (0,\y) -- (9,\y);
+      \node[left] at (0,\y) {\label};
+    }
+    \draw[->,gray] (0,0) -- (9.35,0);
+    \draw[->,gray] (0,0) -- (0,4.25);
+    \foreach \x/\label in {0/0,3/30,6/60,9/90}{
+      \draw[gray] (\x,0) -- (\x,-0.07);
+      \node[below] at (\x,-0.07) {\label};
+    }
+    \node[rotate=90] at (-0.7,2.1) {验证损失};
+    \node at (4.5,-0.55) {训练轮数（epoch）};
+    \draw[gray!80,dashed,thick] plot coordinates
+      {(0,4) (1,3.2) (2,2.5) (3,2.1) (4,1.8) (5,1.5) (6,1.3) (7,1.15) (8,1.0) (9,0.9)};
+    \draw[researchpurple,very thick] plot coordinates
+      {(0,4) (1,2.8) (2,1.9) (3,1.35) (4,1.0) (5,0.75) (6,0.55) (7,0.42) (8,0.32) (9,0.25)};
+    \draw[gray!80,dashed,thick] (5.8,3.8) -- (6.45,3.8);
+    \node[right] at (6.55,3.8) {基线 A};
+    \draw[researchpurple,very thick] (5.8,3.25) -- (6.45,3.25);
+    \node[right] at (6.55,3.25) {候选 B};
+  \end{tikzpicture}
+  \vspace{-0.1cm}
+  \begin{block}{一句结论示例}
+    在这组演示曲线中，候选 B 在相同训练轮数下的验证损失更低。
+  \end{block}
+  \demodata
+\end{frame}

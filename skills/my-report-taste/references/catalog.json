@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-10-07",
+  "updated_at": "2026-10-17",
   "shared_assets": [],
   "entries": [
     {
@@ -1494,6 +1494,78 @@
         "name": "未知",
         "source": "原始资产未随公开版分发",
         "policy": "仅复用叙事结构、页面语法、视觉角色和媒介适配原则；不复制论文原文、实验数据、品牌、Logo、二维码、产品素材或页面成品"
+      },
+      "preference_scope": "author-example-not-user-preference"
+    },
+    {
+      "id": "GRD-011",
+      "title": "南大工程管理学院 Beamer 科研汇报模板",
+      "kind": "editable-template",
+      "category": "grid",
+      "status": "approved",
+      "preference": "confirmed",
+      "source_url": "https://github.com/qby1210/nju_sme_beamer",
+      "source_locator": "上游固定提交 00d78fd5c404912eebccb0d586b4771df9e19d93 的两页模板；本库新增八页科研示例源码，品牌图像由准备脚本按哈希取得。",
+      "collected_at": "2026-10-14",
+      "formats": [
+        "mixed"
+      ],
+      "use_cases": [
+        "组会",
+        "科研汇报",
+        "研究进展",
+        "研究方法",
+        "实验复盘",
+        "论文答辩"
+      ],
+      "tags": [
+        "16:9",
+        "LaTeX",
+        "Beamer",
+        "Tectonic",
+        "NJU Beamer",
+        "NJU SME",
+        "南大模板",
+        "南京大学",
+        "nju-sme-beamer",
+        "可编辑模板",
+        "紫色页眉页脚",
+        "校徽水印",
+        "算法伪代码",
+        "数学推导",
+        "双栏对比",
+        "结果与成本表"
+      ],
+      "pattern_file": "references/GRD-011.md",
+      "asset_paths": [
+        "assets/GRD-011/README.md",
+        "assets/GRD-011/nju-sme-beamer/LICENSE",
+        "assets/GRD-011/nju-sme-beamer/Makefile",
+        "assets/GRD-011/nju-sme-beamer/START-HERE.md",
+        "assets/GRD-011/nju-sme-beamer/THIRD_PARTY.md",
+        "assets/GRD-011/nju-sme-beamer/build.py",
+        "assets/GRD-011/nju-sme-beamer/fonts.tex",
+        "assets/GRD-011/nju-sme-beamer/local-compat.tex",
+        "assets/GRD-011/nju-sme-beamer/main.tex",
+        "assets/GRD-011/nju-sme-beamer/nju.sty",
+        "assets/GRD-011/nju-sme-beamer/research-demo.tex",
+        "assets/GRD-011/nju-sme-beamer/research-preamble.tex",
+        "assets/GRD-011/nju-sme-beamer/slide-plan.md",
+        "assets/GRD-011/nju-sme-beamer/slides/01-figure.tex",
+        "assets/GRD-011/nju-sme-beamer/slides/02-comparison.tex",
+        "assets/GRD-011/nju-sme-beamer/slides/03-results-table.tex",
+        "assets/GRD-011/nju-sme-beamer/slides/04-algorithm.tex",
+        "assets/GRD-011/nju-sme-beamer/slides/05-derivation.tex",
+        "assets/GRD-011/nju-sme-beamer/slides/06-research-plan.tex",
+        "assets/GRD-011/nju-sme-beamer/slides/07-references.tex",
+        "assets/GRD-011/prepare.py",
+        "assets/GRD-011/upstream-assets.json"
+      ],
+      "reuse_mode": "use-template-with-license",
+      "license": {
+        "name": "MIT（代码）；校院标识保留原权利",
+        "source": "上游 LICENSE 与随附 THIRD_PARTY.md",
+        "policy": "保留 MIT 许可及来源；校院标识权利归原权利人，图像在使用者明确运行准备命令时从固定上游取得，不在此仓库分发；不复制专有字体。"
       },
       "preference_scope": "author-example-not-user-preference"
     }

@@ -1,0 +1,18 @@
+% S06：使用 aligned 保留推导对齐与条件。
+\begin{frame}{公式推导：二次目标的下降条件}
+  \textbf{问题设置：}\(f(x)=\tfrac{1}{2}\lambda x^2\)，其中 \(\lambda>0\)。
+  \vspace{0.1cm}
+  \[
+    \begin{aligned}
+      \nabla f(x_t) &= \lambda x_t,\\[0.15cm]
+      x_{t+1} &= x_t-\eta\nabla f(x_t)
+               =(1-\eta\lambda)x_t,\\[0.15cm]
+      f(x_{t+1}) &= (1-\eta\lambda)^2 f(x_t).
+    \end{aligned}
+  \]
+  \begin{block}{步长条件}
+    当 \(0<\eta<2/\lambda\) 时，\(\lvert1-\eta\lambda\rvert<1\)，因此 \(x_t\to0\)。
+    对 \(x_t\neq0\)，有 \(f(x_{t+1})<f(x_t)\)。
+  \end{block}
+  \researchnote{适用范围：标量凸二次目标与固定步长梯度下降；不能直接推广为任意非凸模型的保证。}
+\end{frame}

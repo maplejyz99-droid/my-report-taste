@@ -1,0 +1,40 @@
+% S03：两列共享原版内容块样式，比较维度保持一致。
+\begin{frame}{双栏对比：梯度下降与动量}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{梯度下降}
+        \[
+          \bm{g}_t = \nabla f(\bm{\theta}_t)
+        \]
+        \[
+          \bm{\theta}_{t+1}
+          = \bm{\theta}_t-\eta\bm{g}_t
+        \]
+        \begin{itemize}
+          \item 使用当前梯度。
+          \item 无额外动量状态。
+          \item 需要选择步长 \(\eta\)。
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{动量梯度法}
+        \[
+          \bm{m}_t=\beta\bm{m}_{t-1}+\bm{g}_t
+        \]
+        \[
+          \bm{\theta}_{t+1}
+          =\bm{\theta}_t-\eta\bm{m}_t
+        \]
+        \begin{itemize}
+          \item 累积历史梯度。
+          \item 增加一个动量向量。
+          \item 需要选择 \(\eta\) 与 \(\beta\)。
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+  \vspace{0.25cm}
+  \textbf{比较口径：}相同目标、初始化、梯度预算和停止条件。
+  \researchnote{教学公式；这里采用不含 \(1-\beta\) 系数的动量约定，不据此断言性能优劣。}
+\end{frame}

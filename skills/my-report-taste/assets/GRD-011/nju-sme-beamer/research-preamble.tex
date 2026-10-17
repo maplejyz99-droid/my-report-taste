@@ -1,0 +1,54 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[10pt,aspectratio=169]{beamer}
+
+% 原始主题：保留紫色、校院标识、背景、页眉与页脚。
+\usepackage{nju}
+\usepackage[UTF8,fontset=none]{ctex}
+\input{fonts.tex}
+\usefonttheme{professionalfonts}
+\usefonttheme[onlymath]{serif}
+\setbeamerfont{title}{family=\heiti}
+\setbeamerfont{frametitle}{family=\heiti}
+\setbeamerfont{section title}{family=\heiti}
+\setbeamerfont{normal text}{family=\songti}
+
+\usepackage{amsmath,amsfonts,amssymb,bm}
+\usepackage{graphicx,hyperref,url}
+\usepackage{tikz}
+\input{local-compat.tex}
+\usepackage{listings}
+\usepackage{booktabs}
+\setbeamertemplate{bibliography item}[text]
+\lstset{
+  language=C++,
+  backgroundcolor=\color{white},
+  basicstyle=\ttfamily\color{black}\footnotesize,
+  keywordstyle=\color{blue},
+  commentstyle=\color{green!60!black},
+  stringstyle=\color{purple},
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  frame=single,
+  breaklines=true,
+  tabsize=4,
+  columns=fullflexible
+}
+\beamertemplateballitem
+
+% 仅调淡背景水印。取值 0--1，越小越淡；不影响页眉校院标识。
+\newcommand{\njusmeBackgroundOpacity}{0.30}
+\setbeamertemplate{background}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=north west,inner sep=0pt,opacity=\njusmeBackgroundOpacity]
+      at (current page.north west) {\pgfuseimage{bg}};
+  \end{tikzpicture}%
+}
+
+% 科研示例新增能力；原主题、配色、标识、水印与导航保持不变。
+\usepackage{algpseudocode}
+\algrenewcommand\algorithmicrequire{\textbf{Input:}}
+\algrenewcommand\algorithmicensure{\textbf{Output:}}
+\newcommand{\demodata}{\textcolor{gray}{\footnotesize 演示数据，仅用于展示版式；不代表真实实验结果。}}
+\newcommand{\researchnote}[1]{\par\smallskip{\footnotesize\textcolor{gray}{#1}\par}}
+\definecolor{researchpurple}{RGB}{106,0,95}

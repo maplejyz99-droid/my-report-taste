@@ -1,0 +1,10 @@
+{
+  "repository": "https://github.com/qby1210/nju_sme_beamer",
+  "commit": "00d78fd5c404912eebccb0d586b4771df9e19d93",
+  "files": {
+    "njulogo.pdf": "21406ab27a07d9b02179df0926cc1534c7a3afde50f4b9445e2206935a04569c",
+    "njubackground.png": "b85ed8cb8e36b80b321d7caf23470c831edf7f190e6d891a2f5030957e177575",
+    "njuname.png": "a078138f7a1080ade5b7555dca56186f5966bb33f1f74fd1a38e8a37a22935d4",
+    "njusme.png": "9760f8998faee8074a8563fdbef790da6aa524655fbfc51dc2391dc57266c387"
+  }
+}

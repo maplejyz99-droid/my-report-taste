@@ -1,0 +1,18 @@
+% S05：algpseudocode 提供控制结构、缩进和行号；不使用浮动 algorithm 环境。
+\begin{frame}{算法伪代码：动量梯度法}
+  \begin{block}{Momentum gradient descent}
+    \begin{algorithmic}[1]
+      \Require 可微目标 \(f\)，初值 \(\bm{\theta}_0\)，步长 \(\eta>0\)，
+        \Statex \hspace{\algorithmicindent}动量系数 \(0\leq\beta<1\)，迭代数 \(T\)
+      \Ensure 参数 \(\bm{\theta}_T\)
+      \State \textbf{Initialize:} \(\bm{m}_{-1}\gets\bm{0}\)
+      \For{\(t=0,1,\ldots,T-1\)}
+        \State \(\bm{g}_t\gets\nabla f(\bm{\theta}_t)\)
+        \State \(\bm{m}_t\gets\beta\bm{m}_{t-1}+\bm{g}_t\)
+        \State \(\bm{\theta}_{t+1}\gets\bm{\theta}_t-\eta\bm{m}_t\)
+      \EndFor
+      \State \Return \(\bm{\theta}_T\)
+    \end{algorithmic}
+  \end{block}
+  \researchnote{教学示例：使用完整梯度，与双栏方法页的动量约定一致。长输入采用续行，保留算法层级。}
+\end{frame}

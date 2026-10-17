@@ -19,3 +19,9 @@ The synthetic demonstration is original fixture data and presentation material c
 The style gallery contains original editable pages and their rendered PNG previews using that same synthetic fixture. It includes no screenshots from the external reference decks. The gallery's Arial and Courier New font names are layout choices, not redistributed font binaries. Its optional builder requires a host-provided `@oai/artifact-tool`; neither that package nor its license is supplied by this repository.
 
 If you add an asset, document its exact source, license and allowed redistribution before including it. An asset being publicly viewable or supplied in a chat does not itself establish redistribution rights.
+
+## NJU SME Beamer source template (GRD-011)
+
+The source code in `skills/my-report-taste/assets/GRD-011/nju-sme-beamer/` derives from https://github.com/qby1210/nju_sme_beamer at commit `00d78fd5c404912eebccb0d586b4771df9e19d93`. Its original MIT LICENSE and THIRD_PARTY.md are preserved alongside it. Copyright (c) 2023 EagleBear; Copyright (c) 2026 nju_sme_beamer contributors. The eight-slide research extension was authored with Codex on this theme; the upstream starter contains two slides.
+
+Institutional images and PDFs containing those marks are not distributed here. Only an explicit run of the preparation helper obtains four image files from that pinned upstream commit and verifies their SHA-256 digests. An existing upstream directory may be used offline with the same verification. School names and marks remain with their respective owners; the code license does not grant additional trademark rights or imply institutional endorsement. No font files or private build logs are included. Demonstration data is synthetic and must not be presented as measured research results.
