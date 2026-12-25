@@ -62,6 +62,55 @@ class NjuTemplateTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, 'size limit'):
                     prepare.asset_bytes('njusme.png', hashlib.sha256(fixture).hexdigest(), None)
 
+    def test_reuse_verified_downloads_after_interruption(self):
+        payloads = {'first.png': b'one', 'second.pdf': b'two'}
+        files = {name: hashlib.sha256(data).hexdigest() for name, data in payloads.items()}
+
+        with tempfile.TemporaryDirectory() as tmp, patch.object(prepare, 'MANIFEST', {'files': files}):
+            root = Path(tmp)
+            cache = root / 'cache'
+            replies = [io.BytesIO(b'one'), OSError('offline')]
+            with patch.object(prepare, 'urlopen', side_effect=replies):
+                with self.assertRaisesRegex(OSError, 'offline'):
+                    prepare.prepare(root / 'first', cache_dir=cache)
+            self.assertFalse((root / 'first').exists())
+            with patch.object(prepare, 'urlopen', return_value=io.BytesIO(b'two')) as network:
+                prepare.prepare(root / 'first', cache_dir=cache)
+                network.assert_called_once_with(prepare.RAW_BASE + 'second.pdf', timeout=30)
+            with patch.object(prepare, 'urlopen') as network:
+                prepare.prepare(root / 'second', cache_dir=cache)
+                network.assert_not_called()
+            for name, data in payloads.items():
+                self.assertEqual((root / 'second' / name).read_bytes(), data)
+
+    def test_invalid_cache_refetches_and_rejects_bad_download(self):
+        data = b'original'
+        sha = hashlib.sha256(data).hexdigest()
+        files = {'image.png': sha}
+        with tempfile.TemporaryDirectory() as tmp, patch.object(prepare, 'MANIFEST', {'files': files}):
+            root = Path(tmp)
+            cache = root / 'cache'
+            cache.mkdir()
+            (cache / sha).write_bytes(b'corrupt')
+            with patch.object(prepare, 'urlopen', return_value=io.BytesIO(b'bad')):
+                with self.assertRaisesRegex(ValueError, 'SHA-256 mismatch'):
+                    prepare.prepare(root / 'bad', cache_dir=cache)
+            self.assertFalse((root / 'bad').exists())
+            self.assertEqual((cache / sha).read_bytes(), b'corrupt')
+            with patch.object(prepare, 'urlopen', return_value=io.BytesIO(data)) as network:
+                prepare.prepare(root / 'fresh', cache_dir=cache)
+                network.assert_called_once_with(prepare.RAW_BASE + 'image.png', timeout=30)
+            self.assertEqual((cache / sha).read_bytes(), data)
+
+    def test_cache_cannot_create_the_destination_or_modify_skill(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(prepare, 'urlopen') as network:
+            dest = Path(tmp) / 'talk'
+            for cache in (dest, dest / 'cache', SKILL / 'cache'):
+                with self.assertRaisesRegex(ValueError, 'cache outside'):
+                    prepare.prepare(dest, cache_dir=cache)
+            self.assertFalse(dest.exists())
+            network.assert_not_called()
+
     def test_destination_inside_skill_is_rejected_before_network(self):
         with patch.object(prepare, 'urlopen') as network:
             with self.assertRaisesRegex(ValueError, 'outside the installed skill'):
