@@ -12,7 +12,13 @@ python3 assets/GRD-011/prepare.py --dest ../my-nju-talk
 
 目标应放在 Skill 目录外；也可指定自己项目里的新目录。`prepare.py` 复制本目录的可编辑源码，并从固定上游提交取得四个校院图像，逐一校验 SHA-256。安装 Skill 本身不会下载资源。
 
-已有该版本上游资源时，可以离线准备：
+多次创建工程或重试中断的下载时，可用 `--cache-dir` 指定同一个缓存目录。每次读取都会检查文件大小和 SHA-256，只下载缺失或校验失败的文件。四个文件均有效时，全程无需联网。缓存请放在 Skill 和新工程目录之外，避免将校院图像打包分发。
+
+```bash
+python3 assets/GRD-011/prepare.py --dest ../another-talk --cache-dir "$HOME/.cache/nju-beamer"
+```
+
+已有该版本上游资源时，可以用 `--upstream-dir` 离线准备。该选项与 `--cache-dir` 互斥。
 
 ```bash
 python3 assets/GRD-011/prepare.py --dest ../my-nju-talk --upstream-dir /path/to/nju_sme_beamer

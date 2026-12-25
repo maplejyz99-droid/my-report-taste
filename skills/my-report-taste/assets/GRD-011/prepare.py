@@ -32,7 +32,24 @@ def asset_bytes(name: str, expected: str, upstream_dir: Path | None) -> bytes:
     return data
 
 
-def prepare(destination: Path, upstream_dir: Path | None = None) -> Path:
+def cached_asset(name: str, expected: str, cache_dir: Path) -> bytes:
+    # Recheck both the bound and the digest on every hit, including offline.
+    try:
+        return asset_bytes(expected, expected, cache_dir)
+    except (FileNotFoundError, ValueError):
+        pass
+    data = asset_bytes(name, expected, None)
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    # Concurrent project preparations must never observe a partial file.
+    with tempfile.TemporaryDirectory(dir=cache_dir) as tmp:
+        staged = Path(tmp) / 'asset'
+        staged.write_bytes(data)
+        staged.replace(cache_dir / expected)
+    return data
+
+
+def prepare(destination: Path, upstream_dir: Path | None = None,
+            cache_dir: Path | None = None) -> Path:
     destination = destination.expanduser().absolute()
     if destination.exists() or destination.is_symlink():
         raise ValueError(f'Existing destination preserved: {destination}')
@@ -42,7 +59,14 @@ def prepare(destination: Path, upstream_dir: Path | None = None) -> Path:
     if any(p.is_symlink() for p in SOURCE.rglob('*')):
         raise ValueError('Unexpected symlink in bundled template.')
     # Download and verify before creating the user's project directory.
-    assets = {name: asset_bytes(name, sha, upstream_dir)
+    if cache_dir is not None:
+        if upstream_dir is not None:
+            raise ValueError('Choose either an upstream directory or a download cache.')
+        cache_dir = cache_dir.expanduser().resolve()
+        if cache_dir.is_relative_to(destination.resolve()) or cache_dir.is_relative_to(ROOT.parents[1]):
+            raise ValueError('Choose a cache outside the new project and installed skill.')
+    assets = {name: cached_asset(name, sha, cache_dir) if cache_dir is not None
+              else asset_bytes(name, sha, upstream_dir)
               for name, sha in MANIFEST['files'].items()}
     destination.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='.nju-beamer-', dir=destination.parent) as tmp:
@@ -69,11 +93,14 @@ def prepare(destination: Path, upstream_dir: Path | None = None) -> Path:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--dest', type=Path, required=True, help='New project directory')
-    parser.add_argument('--upstream-dir', type=Path,
+    source = parser.add_mutually_exclusive_group()
+    source.add_argument('--upstream-dir', type=Path,
                         help='Use existing upstream assets instead of downloading; hashes still checked')
+    source.add_argument('--cache-dir', type=Path,
+                        help='Reuse verified downloads in this directory across projects')
     args = parser.parse_args()
     try:
-        destination = prepare(args.dest, args.upstream_dir)
+        destination = prepare(args.dest, args.upstream_dir, args.cache_dir)
     except (OSError, ValueError) as exc:
         parser.exit(1, f'{exc}\n')
     print(f'Prepared: {destination}')
